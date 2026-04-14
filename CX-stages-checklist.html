@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX Stages Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Untitled UI tokens ───────────────────────── */
+  :root {
+    --white: #ffffff;
+    --gray-25: #FCFCFD;
+    --gray-50: #F9FAFB;
+    --gray-100: #F2F4F7;
+    --gray-200: #EAECF0;
+    --gray-300: #D0D5DD;
+    --gray-400: #98A2B3;
+    --gray-500: #667085;
+    --gray-600: #475467;
+    --gray-700: #344054;
+    --gray-800: #1D2939;
+    --gray-900: #101828;
+
+    --primary-25: #FCFAFF;
+    --primary-50: #F9F5FF;
+    --primary-100: #F4EBFF;
+    --primary-200: #E9D7FE;
+    --primary-300: #D6BBFB;
+    --primary-400: #B692F6;
+    --primary-500: #9E77ED;
+    --primary-600: #7F56D9;
+    --primary-700: #6941C6;
+    --primary-800: #53389E;
+    --primary-900: #42307D;
+
+    --success-25: #F6FEF9;
+    --success-50: #ECFDF3;
+    --success-100: #DCFAE6;
+    --success-200: #ABEFC6;
+    --success-300: #75E0A7;
+    --success-400: #47CD89;
+    --success-500: #17B26A;
+    --success-600: #079455;
+    --success-700: #067647;
+    --success-800: #085D3A;
+    --success-900: #074D31;
+
+    --warning-25: #FFFCF5;
+    --warning-50: #FFFAEB;
+    --warning-100: #FEF0C7;
+    --warning-200: #FEDF89;
+    --warning-300: #FEC84B;
+    --warning-400: #FDB022;
+    --warning-500: #F79009;
+    --warning-600: #DC6803;
+    --warning-700: #B54708;
+    --warning-800: #93370D;
+    --warning-900: #7A2E0E;
+
+    --error-25: #FFFBFA;
+    --error-50: #FEF3F2;
+    --error-100: #FEE4E2;
+    --error-200: #FECDCA;
+    --error-300: #FDA29B;
+    --error-500: #F04438;
+    --error-600: #D92D20;
+    --error-700: #B42318;
+
+    --shadow-xs: 0px 1px 2px rgba(16,24,40,0.05);
+    --shadow-sm: 0px 1px 3px rgba(16,24,40,0.10), 0px 1px 2px rgba(16,24,40,0.06);
+    --shadow-md: 0px 4px 8px -2px rgba(16,24,40,0.10), 0px 2px 4px -2px rgba(16,24,40,0.06);
+    --shadow-lg: 0px 12px 16px -4px rgba(16,24,40,0.08), 0px 4px 6px -2px rgba(16,24,40,0.03);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+
+    --font: 'Inter', -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    min-height: 100vh;
+    padding: 32px 16px 64px;
+  }
+
+  /* ── Layout ───────────────────────────────────── */
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ───────────────────────────────────── */
+  .header {
+    margin-bottom: 28px;
+  }
+  .header-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--primary-700);
+    background: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    border-radius: 16px;
+    padding: 2px 10px;
+    margin-bottom: 12px;
+  }
+  .header-eyebrow svg { width: 12px; height: 12px; }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 14px;
+    color: var(--gray-500);
+  }
+
+  /* ── Summary cards ────────────────────────────── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .sum-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-xs);
+  }
+  .sum-card .sum-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .sum-card .sum-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1;
+  }
+  .sum-card .sum-sub {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 2px;
+  }
+
+  /* ── Overall progress bar ─────────────────────── */
+  .overall-progress {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .overall-progress .op-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--primary-600);
+    transition: width 0.4s ease;
+  }
+  .overall-progress .op-pct {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-700);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ── Stage card ───────────────────────────────── */
+  .stage-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .stage-card:hover { box-shadow: var(--shadow-sm); }
+
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.1s;
+  }
+  .stage-header:hover { background: var(--gray-25); }
+  .stage-card.collapsed .stage-header { border-bottom-color: transparent; }
+
+  .stage-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .stage-s1 .stage-icon { background: var(--primary-50); color: var(--primary-700); }
+  .stage-s2 .stage-icon { background: var(--success-50); color: var(--success-700); }
+  .stage-s3 .stage-icon { background: var(--warning-50); color: var(--warning-700); }
+
+  .stage-meta { flex: 1; min-width: 0; }
+  .stage-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 1px;
+  }
+  .stage-desc {
+    font-size: 12px;
+    color: var(--gray-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .stage-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-500);
+  }
+  .stage-mini-bar {
+    width: 80px;
+    height: 4px;
+    background: var(--gray-100);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .stage-mini-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .stage-s1 .stage-mini-fill { background: var(--primary-600); }
+  .stage-s2 .stage-mini-fill { background: var(--success-600); }
+  .stage-s3 .stage-mini-fill { background: var(--warning-600); }
+
+  .chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--gray-400);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .stage-card.collapsed .chevron { transform: rotate(-90deg); }
+
+  /* ── Stage body ───────────────────────────────── */
+  .stage-body { padding: 0 20px 8px; }
+  .stage-card.collapsed .stage-body { display: none; }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-400);
+    border-bottom: 1px solid var(--gray-100);
+    margin-bottom: 2px;
+  }
+
+  /* ── Check row ────────────────────────────────── */
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.1s;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row:hover { background: var(--gray-25); margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+
+  .check-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    accent-color: var(--primary-600);
+    flex-shrink: 0;
+  }
+  .stage-s2 .check-row input[type="checkbox"] { accent-color: var(--success-600); }
+  .stage-s3 .check-row input[type="checkbox"] { accent-color: var(--warning-600); }
+
+  .check-content { flex: 1; }
+  .check-label {
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .check-row.done .check-label {
+    text-decoration: line-through;
+    color: var(--gray-400);
+  }
+
+  /* ── Tags ─────────────────────────────────────── */
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 1px 8px;
+    border-radius: 16px;
+    border: 1px solid;
+  }
+  .tag-artefact { background: var(--primary-50); color: var(--primary-700); border-color: var(--primary-200); }
+  .tag-process   { background: var(--gray-50);    color: var(--gray-600);    border-color: var(--gray-200); }
+  .tag-meeting   { background: var(--warning-50); color: var(--warning-700); border-color: var(--warning-200); }
+  .tag-metric    { background: var(--success-50); color: var(--success-700); border-color: var(--success-200); }
+
+  /* ── Toolbar ──────────────────────────────────── */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .toolbar-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-500);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    padding: 6px 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: background 0.1s, color 0.1s;
+  }
+  .btn-ghost:hover { background: var(--gray-50); color: var(--gray-700); }
+  .btn-ghost svg { width: 14px; height: 14px; }
+
+  /* ── Stage completion badge ───────────────────── */
+  .completion-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 16px;
+    border: 1px solid;
+    margin-left: 8px;
+  }
+  .completion-badge.visible { display: inline-flex; }
+  .stage-s1 .completion-badge { background: var(--primary-50); color: var(--primary-700); border-color: var(--primary-200); }
+  .stage-s2 .completion-badge { background: var(--success-50); color: var(--success-700); border-color: var(--success-200); }
+  .stage-s3 .completion-badge { background: var(--success-50); color: var(--success-700); border-color: var(--success-200); }
+
+  /* ── Footer ───────────────────────────────────── */
+  .footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  @media (max-width: 480px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .stage-mini-bar { display: none; }
+    body { padding: 20px 12px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-eyebrow">
+      <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 1L7.545 4.13L11 4.635L8.5 7.07L9.09 10.51L6 8.885L2.91 10.51L3.5 7.07L1 4.635L4.455 4.13L6 1Z" fill="currentColor"/>
+      </svg>
+      Design process
+    </div>
+    <h1>CX Stages checklist</h1>
+    <p>Track progress across discovery, design, and production readiness stages.</p>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary-grid">
+    <div class="sum-card">
+      <div class="sum-label">Completed</div>
+      <div class="sum-value" id="totalDone">0</div>
+      <div class="sum-sub">items checked</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Remaining</div>
+      <div class="sum-value" id="totalLeft">0</div>
+      <div class="sum-sub">items to go</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Overall</div>
+      <div class="sum-value" id="totalPct">0%</div>
+      <div class="sum-sub">progress</div>
+    </div>
+  </div>
+
+  <!-- Overall progress -->
+  <div class="overall-progress">
+    <div class="op-label">Overall progress</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="overallBar" style="width:0%"></div>
+    </div>
+    <div class="op-pct" id="overallPct">0%</div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-title" id="stageStatusLine">3 stages · 0 of 0 completed</div>
+    <button class="btn-ghost" onclick="resetAll()">
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 2.5v3h3M13 11.5v-3h-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.595 5.5A5 5 0 1 0 12 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      Reset all
+    </button>
+  </div>
+
+  <!-- Stages -->
+  <div id="stagesContainer"></div>
+
+  <div class="footer">Progress is saved automatically in your browser.</div>
+</div>
+
+<script>
+const STAGES = [
+  {
+    id: "s1",
+    cls: "stage-s1",
+    icon: "1",
+    name: "Stage 1 — Discovery",
+    desc: "Problem understanding & business goals",
+    sections: [
+      {
+        heading: "Artefacts",
+        items: [
+          { id: "s1_a1", text: "Stakeholder map", tags: ["artefact"] },
+          { id: "s1_a2", text: "Stakeholder interview notes — business goals expressed as metrics & hypotheses", tags: ["artefact"] },
+          { id: "s1_a3", text: "Value Proposition Canvas (pains, gains, JTBD, pain relievers, gain creators, product description)", tags: ["artefact"] },
+          { id: "s1_a4", text: "Customer Journey Map AS IS — happy path, exceptions, per persona (steps, emotions, pains, gains, opportunities)", tags: ["artefact"] },
+          { id: "s1_a5", text: "Service Blueprint AS IS — all participants, systems, timing at pain points", tags: ["artefact"] },
+        ]
+      },
+      {
+        heading: "Process",
+        items: [
+          { id: "s1_p1", text: "Stakeholder interviews conducted — PI Digital, Legal, Business, Compliance, Anti-fraud, IT Security (S-SDLC), GDPR, Operations, Operational Risks", tags: ["process"] },
+          { id: "s1_p2", text: "Opportunities generated & prioritised from CJM AS IS and/or Value Proposition Canvas", tags: ["process"] },
+          { id: "s1_p3", text: "E2E pain points gathered from CJM & Service Blueprint AS IS", tags: ["process"] },
+          { id: "s1_p4", text: "CX Stages Review meeting booked with relevant stakeholders — scheduled for expected Stage 2 completion date", tags: ["meeting"] },
+        ]
+      }
+    ]
+  },
+  {
+    id: "s2",
+    cls: "stage-s2",
+    icon: "2",
+    name: "Stage 2 — Design",
+    desc: "Solution design, usability testing & sign-off",
+    sections: [
+      {
+        heading: "Artefacts",
+        items: [
+          { id: "s2_a1", text: "Customer Journey Map TO BE", tags: ["artefact"] },
+          { id: "s2_a2", text: "Service Blueprint TO BE", tags: ["artefact"] },
+          { id: "s2_a3", text: "UX Testing Results — insights & SUM score documented", tags: ["artefact"] },
+          { id: "s2_a4", text: "Figma file released", tags: ["artefact"] },
+        ]
+      },
+      {
+        heading: "Process",
+        items: [
+          { id: "s2_p1", text: "High-level design solution created based on opportunities (CJM & SB TO BE)", tags: ["process"] },
+          { id: "s2_p2", text: "One or several component-based UI designs created", tags: ["process"] },
+          { id: "s2_p3", text: "Designs tested with SUM metric", tags: ["process"] },
+          { id: "s2_p4", text: "Design iterated into final solution", tags: ["process"] },
+          { id: "s2_p5", text: "All UI states checked — happy path, exceptions, empty states", tags: ["process"] },
+          { id: "s2_m1", text: "SUM score ≥ 80% achieved", tags: ["metric"] },
+          { id: "s2_p6", text: "All discovery & design artefacts presented at CX Stages Review meeting", tags: ["meeting"] },
+        ]
+      }
+    ]
+  },
+  {
+    id: "s3",
+    cls: "stage-s3",
+    icon: "3",
+    name: "Stage 3 — Production",
+    desc: "Acceptance testing & production readiness",
+    sections: [
+      {
+        heading: "Design in code — manual acceptance testing",
+        items: [
+          { id: "s3_c1", text: "Built from design system components", tags: ["process"] },
+          { id: "s3_c2", text: "No UI issues — colours, logos, buttons, and components match design", tags: ["process"] },
+          { id: "s3_c3", text: "Interface speed acceptable from a customer experience perspective", tags: ["process"] },
+        ]
+      },
+      {
+        heading: "User scenarios",
+        items: [
+          { id: "s3_u1", text: "Empty states verified", tags: ["process"] },
+          { id: "s3_u2", text: "Happy path verified", tags: ["process"] },
+        ]
+      }
+    ]
+  }
+];
+
+const TAG_LABEL = { artefact: "Artefact", process: "Process", meeting: "Meeting", metric: "Metric" };
+const TAG_CLS   = { artefact: "tag-artefact", process: "tag-process", meeting: "tag-meeting", metric: "tag-metric" };
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem("cx_checklist_v2") || "{}"); } catch {}
+
+function save() {
+  try { localStorage.setItem("cx_checklist_v2", JSON.stringify(state)); } catch {}
+}
+
+function allItems() {
+  return STAGES.flatMap(s => s.sections.flatMap(sec => sec.items));
+}
+
+function stageItems(stageId) {
+  const s = STAGES.find(x => x.id === stageId);
+  return s.sections.flatMap(sec => sec.items);
+}
+
+function updateSummary() {
+  const all = allItems();
+  const done = all.filter(i => state[i.id]).length;
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  document.getElementById("totalDone").textContent = done;
+  document.getElementById("totalLeft").textContent = all.length - done;
+  document.getElementById("totalPct").textContent = pct + "%";
+  document.getElementById("overallBar").style.width = pct + "%";
+  document.getElementById("overallPct").textContent = pct + "%";
+  document.getElementById("stageStatusLine").textContent = `3 stages · ${done} of ${all.length} completed`;
+}
+
+function updateStageBar(stageId) {
+  const items = stageItems(stageId);
+  const done = items.filter(i => state[i.id]).length;
+  const pct = Math.round(done / items.length * 100);
+  const el = document.getElementById("mini_" + stageId);
+  const ct = document.getElementById("count_" + stageId);
+  const badge = document.getElementById("badge_" + stageId);
+  if (el) el.style.width = pct + "%";
+  if (ct) ct.textContent = done + "/" + items.length;
+  if (badge) badge.classList.toggle("visible", pct === 100);
+}
+
+function toggle(itemId, stageId) {
+  state[itemId] = !state[itemId];
+  save();
+  const row = document.getElementById("row_" + itemId);
+  if (row) row.classList.toggle("done", !!state[itemId]);
+  updateStageBar(stageId);
+  updateSummary();
+}
+
+function toggleCollapse(stageId) {
+  const card = document.getElementById("card_" + stageId);
+  if (card) card.classList.toggle("collapsed");
+}
+
+function resetAll() {
+  if (!confirm("Reset all checkboxes?")) return;
+  state = {};
+  save();
+  allItems().forEach(i => {
+    const row = document.getElementById("row_" + i.id);
+    if (row) {
+      row.classList.remove("done");
+      const cb = row.querySelector("input[type=checkbox]");
+      if (cb) cb.checked = false;
+    }
+  });
+  STAGES.forEach(s => updateStageBar(s.id));
+  updateSummary();
+}
+
+function render() {
+  const container = document.getElementById("stagesContainer");
+  container.innerHTML = "";
+
+  STAGES.forEach(stage => {
+    const items = stageItems(stage.id);
+    const done = items.filter(i => state[i.id]).length;
+    const pct = Math.round(done / items.length * 100);
+
+    const card = document.createElement("div");
+    card.className = `stage-card ${stage.cls}`;
+    card.id = "card_" + stage.id;
+
+    card.innerHTML = `
+      <div class="stage-header" onclick="toggleCollapse('${stage.id}')">
+        <div class="stage-icon">${stage.icon}</div>
+        <div class="stage-meta">
+          <div class="stage-name" style="display:flex;align-items:center;gap:0">
+            ${stage.name}
+            <span class="completion-badge ${pct===100?'visible':''}" id="badge_${stage.id}">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Complete
+            </span>
+          </div>
+          <div class="stage-desc">${stage.desc}</div>
+        </div>
+        <div class="stage-right">
+          <span class="stage-count" id="count_${stage.id}">${done}/${items.length}</span>
+          <div class="stage-mini-bar"><div class="stage-mini-fill" id="mini_${stage.id}" style="width:${pct}%"></div></div>
+          <svg class="chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stage-body">
+        ${stage.sections.map(sec => `
+          <div class="section-heading">${sec.heading}</div>
+          ${sec.items.map(item => `
+            <div class="check-row${state[item.id]?' done':''}" id="row_${item.id}">
+              <input type="checkbox" id="cb_${item.id}" ${state[item.id]?'checked':''} onchange="toggle('${item.id}','${stage.id}')">
+              <div class="check-content">
+                <label class="check-label" for="cb_${item.id}">${item.text}</label>
+                <div class="tags">${item.tags.map(t=>`<span class="tag ${TAG_CLS[t]}">${TAG_LABEL[t]}</span>`).join('')}</div>
+              </div>
+            </div>
+          `).join('')}
+        `).join('')}
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  updateSummary();
+}
+
+render();
+</script>
+</body>
+</html>
