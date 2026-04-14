@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokalise Lifecycle - Untitled UI</title>
+  <!-- Untitled UI uses Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Untitled UI Design Tokens */
+    :root {
+      --font-sans: 'Inter', sans-serif;
+      
+      /* Colors: Grays */
+      --gray-25: #FCFCFD;
+      --gray-50: #F9FAFB;
+      --gray-100: #F2F4F7;
+      --gray-200: #EAECF0;
+      --gray-300: #D0D5DD;
+      --gray-400: #98A2B3;
+      --gray-500: #667085;
+      --gray-600: #475467;
+      --gray-700: #344054;
+      --gray-800: #182230;
+      --gray-900: #101828;
+
+      /* Colors: Primary (Purple) */
+      --primary-50: #F9F5FF;
+      --primary-100: #F4EBFF;
+      --primary-500: #8B5CF6; /* Adjusted to standard standard purple */
+      --primary-600: #7F56D9; /* Untitled UI classic primary */
+      --primary-700: #6941C6;
+
+      /* Colors: Success */
+      --success-50: #ECFDF3;
+      --success-100: #D1FADF;
+      --success-500: #12B76A;
+      --success-600: #039855;
+      --success-700: #027A48;
+
+      /* Colors: Badges (Untitled Scale) */
+      --c-blue-bg: #EFF8FF; --c-blue-text: #175CD3; --c-blue-border: #B2DDFF;
+      --c-teal-bg: #F0FDF4; --c-teal-text: #15803D; --c-teal-border: #BBF7D0;
+      --c-purple-bg: #F4EBFF; --c-purple-text: #6941C6; --c-purple-border: #D6BBFB;
+      --c-indigo-bg: #EEF4FF; --c-indigo-text: #3538CD; --c-indigo-border: #C7D7FE;
+      --c-gray-bg: #F2F4F7; --c-gray-text: #344054; --c-gray-border: #E4E7EC;
+      --c-amber-bg: #FFFAEB; --c-amber-text: #B54708; --c-amber-border: #FEDF89;
+
+      /* Shadows */
+      --shadow-xs: 0px 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-sm: 0px 1px 3px rgba(16, 24, 40, 0.1), 0px 1px 2px rgba(16, 24, 40, 0.06);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--gray-50);
+      color: var(--gray-900);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: 0 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      max-width: 800px;
+      margin: 48px auto 80px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .title-group h1 {
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      color: var(--gray-500);
+      font-size: 16px;
+    }
+
+    /* Progress Info */
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFFFFF;
+      padding: 12px 20px;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .progress-text {
+      text-align: right;
+    }
+    .progress-text .pct {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+    .progress-text .lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-500);
+    }
+
+    .circular-chart {
+      display: block;
+      width: 48px;
+      height: 48px;
+    }
+    .circle-bg {
+      fill: none;
+      stroke: var(--gray-100);
+      stroke-width: 3.8;
+    }
+    .circle {
+      fill: none;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+      transition: stroke-dasharray 0.5s ease;
+    }
+    .circle.progress {
+      stroke: var(--primary-600);
+    }
+
+    /* Filters (Untitled UI Tabs) */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    
+    .filter-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--gray-50);
+      color: var(--gray-800);
+    }
+
+    .filter-btn.active {
+      background: var(--gray-50);
+      color: var(--gray-800);
+      border-color: var(--gray-300);
+      box-shadow: inset 0px 1px 2px rgba(16, 24, 40, 0.05); /* Slight inset for active */
+    }
+
+    /* Section Separator */
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-500);
+      margin: 40px 0 16px;
+    }
+
+    /* Phases */
+    .phase {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .phase.completed {
+      background: var(--gray-25);
+      border-color: var(--gray-200);
+    }
+
+    .phase-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      background: #FFFFFF;
+    }
+    .phase.completed .phase-header {
+      background: var(--gray-25);
+    }
+
+    .phase-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gray-900);
+      letter-spacing: -0.01em;
+    }
+
+    .phase.completed .phase-title {
+      color: var(--gray-700);
+    }
+
+    .phase-badge {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      padding: 2px 8px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .phase.completed .phase-badge {
+      background: var(--success-50);
+      color: var(--success-700);
+    }
+
+    .phase-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: var(--gray-400);
+      stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    .phase.open .phase-icon svg {
+      transform: rotate(180deg);
+    }
+
+    .phase-content {
+      display: none;
+      border-top: 1px solid var(--gray-200);
+    }
+    .phase.open .phase-content {
+      display: block;
+    }
+
+    /* Tasks List */
+    .task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gray-200);
+      background: #FFFFFF;
+      transition: background 0.2s;
+    }
+    .task-item:last-child {
+      border-bottom: none;
+    }
+    .task-item:hover {
+      background: var(--gray-50);
+    }
+
+    /* Checkbox - Untitled UI style */
+    .checkbox-wrapper {
+      position: relative;
+      margin-right: 16px;
+      margin-top: 2px;
+    }
+
+    .checkbox-inner {
+      width: 20px;
+      height: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .checkbox-wrapper input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      z-index: 2;
+      margin: 0;
+    }
+
+    .checkbox-inner svg {
+      width: 12px;
+      height: 12px;
+      stroke: #FFFFFF;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
+    }
+
+    .task-item.checked .checkbox-inner {
+      background: var(--primary-600);
+      border-color: var(--primary-600);
+    }
+    .task-item.checked .checkbox-inner svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Focus ring for accessibility */
+    .checkbox-wrapper input:focus + .checkbox-inner {
+      box-shadow: 0 0 0 4px var(--primary-100), var(--shadow-xs);
+      border-color: var(--primary-600);
+    }
+
+    /* Task Content */
+    .task-info {
+      flex: 1;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-700);
+      margin-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .task-item.checked .task-title {
+      color: var(--gray-400);
+      text-decoration: line-through;
+    }
+
+    .task-desc {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+    
+    .task-item.checked .task-desc {
+      color: var(--gray-400);
+    }
+
+    .role-tools-wrapper {
+      margin-top: 8px;
+    }
+
+    /* Role Badges -> Untitled UI color scale */
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      line-height: 18px;
+    }
+
+    .role-blue { background: var(--c-blue-bg); color: var(--c-blue-text); border-color: var(--c-blue-border); }
+    .role-teal { background: var(--c-teal-bg); color: var(--c-teal-text); border-color: var(--c-teal-border); }
+    .role-purple { background: var(--c-purple-bg); color: var(--c-purple-text); border-color: var(--c-purple-border); }
+    .role-figma { background: var(--c-indigo-bg); color: var(--c-indigo-text); border-color: var(--c-indigo-border); }
+    .role-gray { background: var(--c-gray-bg); color: var(--c-gray-text); border-color: var(--c-gray-border); }
+    .role-amber { background: var(--c-amber-bg); color: var(--c-amber-text); border-color: var(--c-amber-border); }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+    
+    .btn-reset {
+      background: #FFFFFF;
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s;
+    }
+    .btn-reset:hover {
+      background: var(--gray-50);
+      color: var(--gray-800);
+    }
+
+    /* Animation */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  
+  <div class="header">
+    <div class="title-group">
+      <h1>Lokalise Lifecycle Checklist</h1>
+      <p>Interactive tracker for localization workflows</p>
+    </div>
+    
+    <div class="progress-container">
+      <svg viewBox="0 0 36 36" class="circular-chart">
+        <path class="circle-bg"
+          d="M18 2.0845
+            a 15.9155 15.9155 0 0 1 0 31.831
+            a 15.9155 15.9155 0 0 1 0 -31.831"
+        />
+        <path class="circle progress"
+          id="globalCircle"
+          stroke-dasharray="0, 100"
+          d="M18 2.0845
+            a 15.9155 15.9155 0 0 1 0 31.831
+            a 15.9155 15.9155 0 0 1 0 -31.831"
+        />
+      </svg>
+      <div class="progress-text">
+        <div class="pct" id="globalPct">0%</div>
+        <div class="lbl">Completed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role Filters -->
+  <div class="filters" id="filtersContainer">
+    <button class="filter-btn active" data-role="all">All Roles</button>
+    <button class="filter-btn" data-role="Squad designer">Squad Designer</button>
+    <button class="filter-btn" data-role="CX writer">CX Writer</button>
+    <button class="filter-btn" data-role="Squad PO / PM">Squad PO / PM</button>
+    <button class="filter-btn" data-role="Translator">Translator</button>
+    <button class="filter-btn" data-role="Squad developer">Developer</button>
+    <button class="filter-btn" data-role="Squad QA engineer">QA / Testing</button>
+    <button class="filter-btn" data-role="Lokalise plugin">Plugin / Platform</button>
+  </div>
+
+  <div id="checklistContainer"></div>
+
+  <div class="actions">
+    <button class="btn-reset" onclick="resetChecklist()">Reset Progress</button>
+  </div>
+
+</div>
+
+<script>
+const checklistData = [
+  {
+    phase: "Phase 1: Design & in-Figma copy review",
+    section: "Pre-launch",
+    id: "p1",
+    tasks: [
+      { id: "t1-1", role: "Squad designer", roleColor: "blue", action: "Design screens & draft EN copy in Figma", desc: "Set up the initial frames and propose text." },
+      { id: "t1-2", role: "CX writer", roleColor: "teal", action: "Review draft copy in Figma", desc: "Understand screen context, layout constraints & flow." },
+      { id: "t1-3", role: "CX writer", roleColor: "teal", action: "Comments & Revisions", desc: "Add Figma comments if revisions are needed." },
+      { id: "t1-4", role: "Squad designer", roleColor: "blue", action: "Update copy on frames", desc: "Apply revisions requested by CX writer." },
+      { id: "t1-5", role: "CX writer", roleColor: "teal", action: "Approve copy in Figma", desc: "Give final in-Figma sign-off." }
+    ]
+  },
+  {
+    phase: "Phase 2: Export to Lokalise & CX edit",
+    section: "Pre-launch",
+    id: "p2",
+    tasks: [
+      { id: "t2-1", role: "Squad designer", roleColor: "blue", action: "Export strings via plugin", desc: "Frame screenshots auto-attached as context." },
+      { id: "t2-2", role: "Lokalise plugin", roleColor: "figma", action: "Create strings in Lokalise", desc: "Ensure keys named after frames & screenshots attached." },
+      { id: "t2-3", role: "CX writer", roleColor: "teal", action: "Formal edit in Lokalise", desc: "Finalises wording, tone notes & char-limit flags." }
+    ]
+  },
+  {
+    phase: "Phase 3: Import back & PO visual approval",
+    section: "Pre-launch",
+    id: "p3",
+    tasks: [
+      { id: "t3-1", role: "Lokalise plugin", roleColor: "figma", action: "Import approved EN copy to Figma", desc: "Edited strings populate design frames." },
+      { id: "t3-2", role: "Squad PO / PM", roleColor: "blue", action: "Visual approval in Figma", desc: "Check fit, no truncation, flow intact across all screens." },
+      { id: "t3-3", role: "Squad PO / PM", roleColor: "blue", action: "Approve in Lokalise", desc: "Mark strings 'ready for translation'." }
+    ]
+  },
+  {
+    phase: "Phase 4: Translation",
+    section: "Pre-launch",
+    id: "p4",
+    tasks: [
+      { id: "t4-1", role: "Lokalise plugin", roleColor: "gray", action: "Assign tasks by language", desc: "Approved EN strings dispatched to translators via Lokalise platform." },
+      { id: "t4-2", role: "Translator", roleColor: "purple", action: "Translate from EN source", desc: "Work from approved copy; use frame screenshots for context." },
+      { id: "t4-3", role: "CX writer", roleColor: "teal", action: "Linguistic QA & tone check", desc: "Quality gate across all locales. Reject if revisions needed." },
+      { id: "t4-4", role: "CX writer", roleColor: "teal", action: "Verify all locales", desc: "Mark strings as verified; notify developer." }
+    ]
+  },
+  {
+    phase: "Phase 5: Dev release & QA",
+    section: "Pre-launch",
+    id: "p5",
+    tasks: [
+      { id: "t5-1", role: "Squad developer", roleColor: "blue", action: "Pull verified strings from Lokalise", desc: "Integrate via CLI/API. Key names match Figma frames." },
+      { id: "t5-2", role: "Squad QA engineer", roleColor: "blue", action: "Verify strings in staging", desc: "Cross-check live screens against approved Figma frames." },
+      { id: "t5-3", role: "CX writer", roleColor: "teal", action: "Final sign-off & staging check", desc: "Compare live screens to approved Figma. Raise hotfix if needed." },
+      { id: "t5-4", role: "Squad developer", roleColor: "blue", action: "Deploy to production", desc: "Feature goes live." }
+    ]
+  },
+  {
+    phase: "Phase 6: Change intake & triage",
+    section: "Post-launch",
+    id: "p6",
+    tasks: [
+      { id: "t6-1", role: "Trigger", roleColor: "amber", action: "Change request raised", desc: "New screen, copy tweak, or A/B variant." },
+      { id: "t6-2", role: "Squad PO / PM", roleColor: "blue", action: "Scope change in backlog", desc: "Classify: new screen / copy edit / deprecation." },
+      { id: "t6-3", role: "CX writer", roleColor: "teal", action: "Assess string impact", desc: "Own triage path decision." }
+    ]
+  },
+  {
+    phase: "Phase 7: Design update & in-Figma review",
+    section: "Post-launch",
+    id: "p7",
+    tasks: [
+      { id: "t7-1", role: "Squad designer", roleColor: "blue", action: "Update screens in Figma", desc: "Revised frames with updated draft copy." },
+      { id: "t7-2", role: "CX writer", roleColor: "teal", action: "Review changes in Figma", desc: "Confirm context before re-export. Revisions if needed." },
+      { id: "t7-3", role: "Lokalise plugin", roleColor: "figma", action: "Re-export delta strings only", desc: "Existing unchanged keys unaffected." }
+    ]
+  },
+  {
+    phase: "Phase 8: Retranslation & PO re-check",
+    section: "Post-launch",
+    id: "p8",
+    tasks: [
+      { id: "t8-1", role: "CX writer", roleColor: "teal", action: "Edit changed strings in Lokalise", desc: "Re-approve source. Flags locale strings as unverified." },
+      { id: "t8-2", role: "Lokalise plugin", roleColor: "figma", action: "Import updated copy to Figma", desc: "Revised strings populate updated frames." },
+      { id: "t8-3", role: "Squad PO / PM", roleColor: "blue", action: "Visual re-check in Figma", desc: "Confirm fit. If approved, retranslation triggered." }
+    ]
+  },
+  {
+    phase: "Phase 9: Targeted release",
+    section: "Post-launch",
+    id: "p9",
+    tasks: [
+      { id: "t9-1", role: "Translator", roleColor: "purple", action: "Retranslate affected strings", desc: "Work from updated EN source; no auto-fill." },
+      { id: "t9-2", role: "CX writer", roleColor: "teal", action: "Re-approve changed strings", desc: "Only modified keys require sign-off." },
+      { id: "t9-3", role: "Squad developer", roleColor: "blue", action: "Pull & deploy updated strings", desc: "OTA push for copy-only changes. Confirm deploy live." }
+    ]
+  },
+  {
+    phase: "Phase 10: Asset ownership & reporting",
+    section: "Ongoing governance",
+    id: "p10",
+    tasks: [
+      { id: "t10-1", role: "CX writer", roleColor: "teal", action: "Maintain TM, glossary & style guide", desc: "No squad can edit linguistic assets directly (CX writer lead)." },
+      { id: "t10-2", role: "Translator", roleColor: "purple", action: "Maintain language-specific TM", desc: "Flag glossary conflicts to CX lead (Translator lead)." },
+      { id: "t10-3", role: "Lokalise plugin", roleColor: "gray", action: "Completion stats & change history", desc: "Full audit trail per key, per locale in Lokalise platform." }
+    ]
+  }
+];
+
+let state = JSON.parse(localStorage.getItem('lokaliseChecklistState')) || {};
+let currentFilter = 'all';
+
+function saveState() {
+  localStorage.setItem('lokaliseChecklistState', JSON.stringify(state));
+  updateGlobalProgress();
+}
+
+function handleCheckboxChange(id, el) {
+  state[id] = el.checked;
+  const item = document.getElementById(`item-${id}`);
+  if (state[id]) {
+    item.classList.add('checked');
+  } else {
+    item.classList.remove('checked');
+  }
+  saveState();
+  updatePhaseState(id);
+}
+
+function updateGlobalProgress() {
+  const totalTasks = document.querySelectorAll('.task-item:not(.hidden)').length;
+  const completedTasks = Array.from(document.querySelectorAll('.task-item:not(.hidden)')).filter(el => state[el.dataset.id]).length;
+  
+  let pct = 0;
+  if (totalTasks > 0) {
+    pct = Math.round((completedTasks / totalTasks) * 100);
+  }
+  
+  document.getElementById('globalPct').innerText = pct + '%';
+  document.getElementById('globalCircle').setAttribute('stroke-dasharray', `${pct}, 100`);
+}
+
+function updatePhaseState(taskId) {
+  const phaseIndex = checklistData.findIndex(p => p.tasks.some(t => t.id === taskId));
+  if (phaseIndex !== -1) {
+    const phase = checklistData[phaseIndex];
+    const visibleTasksInPhase = Array.from(document.querySelectorAll(`#phase-${phase.id} .task-item:not(.hidden)`));
+    
+    if (visibleTasksInPhase.length > 0) {
+      const allCompleted = visibleTasksInPhase.every(el => state[el.dataset.id]);
+      const phaseEl = document.getElementById(`phase-${phase.id}`);
+      
+      // Update badge text if needed or handled through classes
+      if (allCompleted) {
+        phaseEl.classList.add('completed');
+        phaseEl.querySelector('.phase-badge').innerText = 'Completed';
+      } else {
+        phaseEl.classList.remove('completed');
+        phaseEl.querySelector('.phase-badge').innerText = visibleTasksInPhase.length + ' tasks';
+      }
+    }
+  }
+}
+
+function togglePhase(id, e) {
+  // Prevent toggle if clicking checkbox inside header (if any)
+  if (e.target.closest('input')) return;
+  const phase = document.getElementById(`phase-${id}`);
+  phase.classList.toggle('open');
+}
+
+function render() {
+  const container = document.getElementById('checklistContainer');
+  let html = '';
+  let currentSec = '';
+
+  checklistData.forEach(p => {
+    const visibleTasks = p.tasks.filter(t => currentFilter === 'all' || t.role === currentFilter || (currentFilter === 'Squad QA engineer' && t.role === 'Squad QA engineer') || (currentFilter === 'Trigger' && t.role === 'Trigger'));
+    if (visibleTasks.length === 0) return;
+
+    if (p.section !== currentSec) {
+      html += `<div class="section-title">${p.section}</div>`;
+      currentSec = p.section;
+    }
+
+    const allCompleted = visibleTasks.every(t => state[t.id]);
+    const completedClass = allCompleted ? 'completed' : '';
+    const isOpen = !allCompleted ? 'open' : '';
+    const badgeText = allCompleted ? 'Completed' : `${visibleTasks.length} tasks`;
+
+    html += `
+      <div class="phase ${completedClass} ${isOpen}" id="phase-${p.id}">
+        <div class="phase-header" onclick="togglePhase('${p.id}', event)">
+          <div class="phase-title-group">
+            <div class="phase-title">${p.phase}</div>
+            <div class="phase-badge">${badgeText}</div>
+          </div>
+          <div class="phase-icon">
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="phase-content" style="animation: slideDown 0.2s ease">
+          <ul class="task-list">
+    `;
+
+    p.tasks.forEach(t => {
+      const isVisible = currentFilter === 'all' || t.role === currentFilter;
+      const isChecked = state[t.id] ? 'checked' : '';
+      const hiddenClass = isVisible ? '' : 'hidden';
+      const checkedAttr = state[t.id] ? 'checked' : '';
+      
+      html += `
+        <li class="task-item ${isChecked} ${hiddenClass}" id="item-${t.id}" data-id="${t.id}">
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="check-${t.id}" onchange="handleCheckboxChange('${t.id}', this)" ${checkedAttr}>
+            <div class="checkbox-inner">
+              <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+          </div>
+          <div class="task-info">
+            <label for="check-${t.id}" style="cursor: pointer; display: block; width: 100%;">
+              <div class="task-title">${t.action}</div>
+              <div class="task-desc">${t.desc}</div>
+            </label>
+            <div class="role-tools-wrapper">
+              <div class="role-badge role-${t.roleColor}">${t.role}</div>
+            </div>
+          </div>
+        </li>
+      `;
+    });
+
+    html += `
+          </ul>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+  
+  setTimeout(() => {
+    updateGlobalProgress();
+  }, 10);
+}
+
+function setFilter(role, btn) {
+  currentFilter = role;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function resetChecklist() {
+  if(confirm("Are you sure you want to reset all progress?")) {
+    state = {};
+    saveState();
+    render();
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    setFilter(e.target.dataset.role, e.target);
+  });
+});
+
+render();
+
+</script>
+</body>
+</html>
